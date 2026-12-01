@@ -1,0 +1,72 @@
+Dimensiones: 3871 x 2681
+Puntos de dado detectados: 8
+Dados detectados: 2
+Valores de la cara superior: [5, 3]
+Umbral Otsu (gradiente): 39.0
+Monedas detectadas: 17
+Dados detectados: 2
+Objetos detectados: 19
+Umbrales de área: A_10C_1P = 74519 px, A_1P_50C = 99359 px
+Moneda  1: área =    88992 px  diámetro =   337 px  dorado = 0.84  ->  1 peso
+Moneda  2: área =    94526 px  diámetro =   347 px  dorado = 0.83  ->  1 peso
+Moneda  3: área =    61582 px  diámetro =   280 px  dorado = 0.41  ->  10 centavos
+Moneda  4: área =    62461 px  diámetro =   282 px  dorado = 0.04  ->  10 centavos
+Moneda  5: área =    65338 px  diámetro =   288 px  dorado = 0.87  ->  10 centavos
+Moneda  6: área =    62034 px  diámetro =   281 px  dorado = 0.89  ->  10 centavos
+Moneda  7: área =   106922 px  diámetro =   369 px  dorado = 0.96  ->  50 centavos
+Moneda  8: área =    60770 px  diámetro =   278 px  dorado = 0.05  ->  10 centavos
+Moneda  9: área =    64828 px  diámetro =   287 px  dorado = 0.08  ->  10 centavos
+Moneda 10: área =    89568 px  diámetro =   338 px  dorado = 0.56  ->  1 peso
+Moneda 11: área =   105994 px  diámetro =   367 px  dorado = 0.98  ->  50 centavos
+Moneda 12: área =    61870 px  diámetro =   281 px  dorado = 0.04  ->  10 centavos
+Moneda 13: área =    90045 px  diámetro =   339 px  dorado = 0.70  ->  1 peso
+Moneda 14: área =    92234 px  diámetro =   343 px  dorado = 0.83  ->  1 peso
+Moneda 15: área =    64372 px  diámetro =   286 px  dorado = 0.04  ->  10 centavos
+Moneda 16: área =    62008 px  diámetro =   281 px  dorado = 0.03  ->  10 centavos
+Moneda 17: área =   107916 px  diámetro =   371 px  dorado = 0.95  ->  50 centavos
+
+Conteo de monedas por tipo:
+10 centavos: 9 monedas
+1 peso: 5 monedas
+50 centavos: 3 monedas
+Dado 1: 5 puntos
+Dado 2: 3 puntos
+
+========== RESULTADOS FINALES ==========
+
+Objetos detectados: 19
+Monedas: 17
+Dados: 2
+
+CLASIFICACIÓN DE MONEDAS
+Moneda  Tipo              Área  Circularidad
+     1  1 peso           88992         0.895
+     2  1 peso           94526         0.878
+     3  10 centavos      61582         0.879
+     4  10 centavos      62461         0.895
+     5  10 centavos      65338         0.894
+     6  10 centavos      62034         0.887
+     7  50 centavos     106922         0.885
+     8  10 centavos      60770         0.874
+     9  10 centavos      64828         0.892
+    10  1 peso           89568         0.892
+    11  50 centavos     105994         0.897
+    12  10 centavos      61870         0.893
+    13  1 peso           90045         0.885
+    14  1 peso           92234         0.885
+    15  10 centavos      64372         0.889
+    16  10 centavos      62008         0.895
+    17  50 centavos     107916         0.893
+
+CONTEO DE MONEDAS
+10 centavos: 9
+1 peso: 5
+50 centavos: 3
+
+VALORES DE LOS DADOS
+Dado 1: 5
+Dado 2: 3
+
+CONTEO DE VALORES DE DADOS
+Valor 3: 1 dados
+Valor 5: 1 dados

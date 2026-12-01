@@ -1,28 +1,41 @@
-import os
+from collections import Counter
+from pathlib import Path
 
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
-import pandas as pd
 
-from scipy import ndimage as ndi
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
 
-from collections import Counter
+def imfillhole(img):
+    """
+    Rellena los huecos de una imagen binaria. Versión con cv2.floodFill de la
+    cátedra (U6, PI_U6_Morfologico_p2_Reconstruccion.py, imfillhole_v2).
+
+    Recibe:
+        img (np.ndarray): Imagen binaria (0 / 255). El píxel (0, 0) debe ser fondo.
+
+    Devuelve:
+        np.ndarray: Imagen binaria con los huecos rellenos.
+    """
+    img_flood_fill = img.copy().astype("uint8")
+    h, w = img.shape[:2]
+    mask = np.zeros((h + 2, w + 2), np.uint8)
+    cv2.floodFill(img_flood_fill, mask, (0, 0), 255)       # Inundo el fondo desde la esquina
+    img_flood_fill_inv = cv2.bitwise_not(img_flood_fill)   # Quedan solo los huecos
+    return img | img_flood_fill_inv
 
 
 # =====================================================================
 # 1. CARGA DE IMAGEN
 # =====================================================================
 
+# Ruta armada desde la ubicación del script: funciona desde cualquier carpeta.
+ruta = Path(__file__).parent.parent / "images" / "monedas.jpg"
 
-ruta = "..\images\monedas.jpg"
-
-imagen = cv2.imread(ruta)
+imagen = cv2.imread(str(ruta))
 
 if imagen is None:
-    raise FileNotFoundError("No se pudo cargar la imagen")
+    raise FileNotFoundError(f"No se pudo cargar la imagen {ruta}")
 
 
 # OpenCV trabaja en BGR, Matplotlib utiliza RGB
@@ -32,9 +45,12 @@ alto, ancho = imagen.shape[:2]
 
 print("Dimensiones:", ancho, "x", alto)
 
-# Factor de escala: los tamaños de kernel y áreas están calibrados para una
-# imagen de 2576 px de ancho; así el script funciona con otras resoluciones.
-esc = ancho / 2576
+# Factor de escala: los tamaños de kernel y las áreas de este script están
+# expresados para un ancho de referencia de 2576 px. Se multiplican por 'esc'
+# (o por esc**2 en el caso de áreas) para llevarlos a la resolución real de la
+# imagen (monedas.jpg mide 3871 px de ancho -> esc ≈ 1.5).
+ANCHO_REFERENCIA = 2576
+esc = ancho / ANCHO_REFERENCIA
 
 
 def impar(k):
@@ -71,7 +87,7 @@ plt.show()
 # 3. HISTOGRAMA
 # =====================================================================
 
-histograma = cv2.calcHist([gris], [0], None, [256], [0, 256])
+histograma, _ = np.histogram(gris.flatten(), 256, [0, 256])   # Como en U4 (Ruido)
 
 plt.figure(figsize=(10, 5))
 plt.plot(histograma)
@@ -202,7 +218,7 @@ for i in range(1, n_comp):
 
     if len(pts) >= 1 and area_region > 3000 * esc ** 2:
 
-        m = ndi.binary_fill_holes(region).astype(np.uint8) * 255
+        m = imfillhole(region.astype(np.uint8) * 255)
         mascara_dados |= m
 
         cs, _ = cv2.findContours(
@@ -262,10 +278,9 @@ _, cue_fondo = cv2.threshold(dif, 25, 255, cv2.THRESH_BINARY)
 
 # Cue 2: magnitud del gradiente + Otsu
 suave = cv2.GaussianBlur(gris, (impar(5),) * 2, 0)
-mag = cv2.magnitude(
-    cv2.Sobel(suave, cv2.CV_32F, 1, 0),
-    cv2.Sobel(suave, cv2.CV_32F, 0, 1)
-)
+gx = cv2.Sobel(suave, cv2.CV_32F, 1, 0)
+gy = cv2.Sobel(suave, cv2.CV_32F, 0, 1)
+mag = np.sqrt(gx**2 + gy**2)                     # Magnitud exacta del gradiente (U3)
 mag = cv2.normalize(mag, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
 umbral_otsu, cue_bordes = cv2.threshold(
     mag, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
@@ -308,7 +323,7 @@ mascara = cv2.morphologyEx(
 )
 
 # Relleno de huecos (interior de las monedas)
-mascara_rellena = ndi.binary_fill_holes(mascara > 0).astype(np.uint8) * 255
+mascara_rellena = imfillhole(mascara)
 
 # Apertura fuerte: elimina ruido y restos finos de sombra
 mascara_rellena = cv2.morphologyEx(
@@ -389,6 +404,8 @@ for objeto in monedas:
         imagen_clasificada, [objeto["contorno"]], -1, (0, 255, 0), 3
     )
 
+    # cv2.putText no aparece en el código de la cátedra: se usa solo para rotular
+    # los objetos en las figuras de resultados (no interviene en el procesamiento).
     cv2.putText(
         imagen_clasificada,
         "Moneda",
@@ -425,137 +442,104 @@ plt.show()
 # =====================================================================
 # 8. CLASIFICACIÓN DE MONEDAS
 # =====================================================================
+# Todas las monedas son circulares (rho ≈ 0.88-0.90), así que la forma no
+# sirve para distinguirlas: lo que cambia es el TAMAÑO. Se clasifica con
+# umbrales de área, igual que AREA_TH en clasifico_celulas.py (cátedra):
+#   10 centavos (plateada, chica)    ->  área < A_10C_1P
+#   1 peso      (bimetálica)         ->  A_10C_1P <= área < A_1P_50C
+#   50 centavos (dorada, grande)     ->  área >= A_1P_50C
+# Los umbrales están puestos en el medio de los saltos que se ven en el
+# gráfico de áreas ordenadas (ver figura). Como son áreas, escalan con esc**2.
+# La proporción de píxeles dorados se informa como verificación: las de
+# 1 peso tienen el centro dorado y las de 50 centavos son doradas enteras.
+
+A_10C_1P = 33000 * esc ** 2      # ≈ 74.500 px en monedas.jpg
+A_1P_50C = 44000 * esc ** 2      # ≈ 99.400 px en monedas.jpg
 
 if len(monedas) < 1:
     raise ValueError("No se detectaron monedas")
 
-caracteristicas = []
+for moneda in monedas:
 
-for i, moneda in enumerate(monedas):
+    x, y, w, h = moneda["x"], moneda["y"], moneda["w"], moneda["h"]
 
-    x = moneda["x"]
-    y = moneda["y"]
-    w = moneda["w"]
-    h = moneda["h"]
+    # Diámetro equivalente (diámetro del círculo de igual área)
+    moneda["diametro"] = np.sqrt((4 * moneda["area"]) / np.pi)
 
-    contorno = moneda["contorno"]
-    area = moneda["area"]
-
-    # Diámetro equivalente
-    diametro = np.sqrt((4 * area) / np.pi)
-
-    # Recorte de la moneda
-    roi_hsv = hsv[y:y + h, x:x + w]
-
-    # Máscara para usar solamente los píxeles de la moneda
+    # Píxeles de la moneda dentro de su bounding box
     mascara_roi = np.zeros((h, w), dtype=np.uint8)
+    cv2.drawContours(mascara_roi, [moneda["contorno"] - np.array([[[x, y]]])], -1, 255, cv2.FILLED)
+    pixeles = hsv[y:y + h, x:x + w][mascara_roi > 0]
 
-    contorno_local = contorno - np.array([[[x, y]]])
+    # Proporción de píxeles dorados (H entre 5 y 35, saturados)
+    dorados = (pixeles[:, 0] >= 5) & (pixeles[:, 0] <= 35) & (pixeles[:, 1] > 45)
+    moneda["prop_dorado"] = float(np.mean(dorados))
 
-    cv2.drawContours(
-        mascara_roi, [contorno_local], -1, 255, cv2.FILLED
-    )
+    if moneda["area"] < A_10C_1P:
+        moneda["tipo"] = "10 centavos"
+    elif moneda["area"] < A_1P_50C:
+        moneda["tipo"] = "1 peso"
+    else:
+        moneda["tipo"] = "50 centavos"
 
-    pixeles = roi_hsv[mascara_roi > 0]
+TIPOS = ["10 centavos", "1 peso", "50 centavos"]
+COLORES_TIPO = {"10 centavos": (0, 200, 255), "1 peso": (255, 200, 0), "50 centavos": (255, 0, 0)}
 
-    # Características de color
-    media_h = np.mean(pixeles[:, 0])
-    media_s = np.mean(pixeles[:, 1])
-
-    # Píxeles dorados
-    dorados = (
-        (pixeles[:, 0] >= 5) &
-        (pixeles[:, 0] <= 35) &
-        (pixeles[:, 1] > 45)
-    )
-
-    proporcion_dorado = np.mean(dorados)
-
-    caracteristicas.append([
-        diametro,
-        proporcion_dorado,
-        media_h,
-        media_s
-    ])
-
-
-caracteristicas = np.array(caracteristicas)
-
-print("Características extraídas (diametro, prop. dorado, H medio, S medio):")
-print(caracteristicas)
-
-
-# Normalización de características
-escalador = StandardScaler()
-X = escalador.fit_transform(caracteristicas)
-
-# K-Means
-N_GRUPOS = min(4, len(monedas))
-
-kmeans = KMeans(
-    n_clusters=N_GRUPOS,
-    random_state=42,
-    n_init=10
-)
-
-grupos = kmeans.fit_predict(X)
-
-# Ordenamos los grupos por diámetro promedio
-diametros_por_grupo = {}
-
-for grupo in range(N_GRUPOS):
-    indices = np.where(grupos == grupo)[0]
-    diametros_por_grupo[grupo] = np.mean(caracteristicas[indices, 0])
-
-orden_grupos = sorted(diametros_por_grupo, key=diametros_por_grupo.get)
-
-# Etiquetas estables: Grupo 1 (más chico), Grupo 2, ...
-mapa_grupos = {
-    grupo_original: posicion + 1
-    for posicion, grupo_original in enumerate(orden_grupos)
-}
-
-grupos_ordenados = np.array([mapa_grupos[g] for g in grupos])
-
+print(f"Umbrales de área: A_10C_1P = {A_10C_1P:.0f} px, A_1P_50C = {A_1P_50C:.0f} px")
 for i, moneda in enumerate(monedas):
-    moneda["grupo"] = int(grupos_ordenados[i])
-    print(f"Moneda {i + 1}: Grupo {moneda['grupo']}")
+    print(
+        f"Moneda {i + 1:2d}: área = {moneda['area']:8.0f} px  "
+        f"diámetro = {moneda['diametro']:5.0f} px  "
+        f"dorado = {moneda['prop_dorado']:.2f}  ->  {moneda['tipo']}"
+    )
 
+# Gráfico de áreas ordenadas con los umbrales
+orden = sorted(range(len(monedas)), key=lambda i: monedas[i]["area"])
 
-# Dibujamos los grupos sobre la imagen
+plt.figure(figsize=(10, 5))
+for k, i in enumerate(orden):
+    color = np.array(COLORES_TIPO[monedas[i]["tipo"]]) / 255
+    plt.bar(k, monedas[i]["area"], color=color)
+plt.axhline(A_10C_1P, color="k", linestyle="--", label="A_10C_1P")
+plt.axhline(A_1P_50C, color="k", linestyle=":", label="A_1P_50C")
+plt.title("Áreas de las monedas ordenadas y umbrales de clasificación")
+plt.xlabel("Monedas (ordenadas por área)")
+plt.ylabel("Área [px]")
+plt.legend()
+plt.show()
 
+# Dibujamos el tipo sobre la imagen
 imagen_monedas = imagen_rgb.copy()
 
-for i, moneda in enumerate(monedas):
+for moneda in monedas:
 
-    cv2.drawContours(
-        imagen_monedas, [moneda["contorno"]], -1, (0, 255, 0), 3
-    )
+    color = COLORES_TIPO[moneda["tipo"]]
+
+    cv2.drawContours(imagen_monedas, [moneda["contorno"]], -1, color, 8)
 
     cv2.putText(
         imagen_monedas,
-        f"G{moneda['grupo']}",
-        (moneda["x"], moneda["y"] - 5),
+        moneda["tipo"],
+        (moneda["x"], moneda["y"] - 15),
         cv2.FONT_HERSHEY_SIMPLEX,
-        1.0,
-        (255, 0, 0),
-        3
+        2.0,
+        color,
+        5
     )
 
 plt.figure(figsize=(14, 8))
 plt.imshow(imagen_monedas)
-plt.title("Clasificación de monedas mediante K-Means")
+plt.title("Clasificación de monedas por área (celeste: 10c, amarillo: $1, rojo: 50c)")
 plt.axis("off")
 plt.show()
 
+# Conteo de cada tipo
+conteo_monedas = Counter(moneda["tipo"] for moneda in monedas)
 
-# Conteo de cada grupo
-conteo_grupos = Counter(grupos_ordenados)
+print("\nConteo de monedas por tipo:")
 
-print("\nConteo de monedas por grupo:")
-
-for grupo, cantidad in sorted(conteo_grupos.items()):
-    print(f"Grupo {grupo}: {cantidad} monedas")
+for tipo in TIPOS:
+    print(f"{tipo}: {conteo_monedas[tipo]} monedas")
 
 
 # =====================================================================
@@ -610,39 +594,30 @@ print("Dados:", len(dados))
 
 # Tabla de monedas
 
-datos_monedas = []
+print("\nCLASIFICACIÓN DE MONEDAS")
+print(f"{'Moneda':>6}  {'Tipo':<12} {'Área':>9}  {'Circularidad':>12}")
 
 for i, moneda in enumerate(monedas):
-    datos_monedas.append({
-        "Moneda": i + 1,
-        "Grupo": moneda["grupo"],
-        "Area": round(moneda["area"], 2),
-        "Circularidad": round(moneda["circularidad"], 3)
-    })
-
-df_monedas = pd.DataFrame(datos_monedas)
-
-print("\nCLASIFICACIÓN DE MONEDAS")
-print(df_monedas)
+    print(
+        f"{i + 1:>6}  {moneda['tipo']:<12} {moneda['area']:>9.0f}  "
+        f"{moneda['circularidad']:>12.3f}"
+    )
 
 
-# Conteo de monedas por grupo
-
-conteo_monedas = df_monedas["Grupo"].value_counts().sort_index()
+# Conteo de monedas por tipo
 
 print("\nCONTEO DE MONEDAS")
-print(conteo_monedas)
+
+for tipo in TIPOS:
+    print(f"{tipo}: {conteo_monedas[tipo]}")
 
 
 # Tabla de dados
 
-df_dados = pd.DataFrame({
-    "Dado": range(1, len(resultados_dados) + 1),
-    "Valor": resultados_dados
-})
-
 print("\nVALORES DE LOS DADOS")
-print(df_dados)
+
+for i, valor in enumerate(resultados_dados):
+    print(f"Dado {i + 1}: {valor}")
 
 
 # Conteo de cada valor de dado
@@ -658,22 +633,22 @@ for valor, cantidad in sorted(conteo_dados.items()):
 # Gráfico de monedas
 
 plt.figure(figsize=(8, 5))
-conteo_monedas.plot(kind="bar")
-plt.title("Cantidad de monedas por grupo")
-plt.xlabel("Grupo")
+plt.bar(TIPOS, [conteo_monedas[t] for t in TIPOS])
+plt.title("Cantidad de monedas por tipo")
+plt.xlabel("Tipo")
 plt.ylabel("Cantidad")
-plt.xticks(rotation=0)
 plt.grid(axis="y")
 plt.show()
 
 
 # Gráfico de dados
 
+valores = sorted(conteo_dados)
+
 plt.figure(figsize=(8, 5))
-pd.Series(conteo_dados).sort_index().plot(kind="bar")
+plt.bar([str(v) for v in valores], [conteo_dados[v] for v in valores])
 plt.title("Cantidad de dados por valor")
 plt.xlabel("Valor")
 plt.ylabel("Cantidad")
-plt.xticks(rotation=0)
 plt.grid(axis="y")
 plt.show()

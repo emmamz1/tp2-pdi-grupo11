@@ -1,0 +1,155 @@
+
+Procesando img01.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 0), (100, 1), (110, 2), (120, 5), (130, 5), (140, 5), (150, 6), (160, 6), (170, 6), (180, 6), (190, 5), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 150 -> fila de 6 caracteres
+  Placa (x, y, w, h): (338, 143, 68, 26)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 6  -  método: umbral del barrido (T=150)
+    Carácter 1: x=  8  y=  9  w= 8  h=16
+    Carácter 2: x= 18  y=  8  w= 7  h=15
+    Carácter 3: x= 27  y=  6  w= 7  h=16
+    Carácter 4: x= 46  y=  4  w= 7  h=16
+    Carácter 5: x= 55  y=  3  w= 7  h=16
+    Carácter 6: x= 64  y=  2  w= 8  h=15
+
+Procesando img02.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 5), (100, 5), (110, 5), (120, 5), (130, 4), (140, 4), (150, 2), (160, 1), (170, 0), (180, 1), (190, 1), (200, 1), (210, 2), (220, 1), (230, 0)]
+  Umbral elegido: 90 -> fila de 5 caracteres
+  Placa (x, y, w, h): (321, 192, 80, 40)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 6  -  método: umbral del barrido (T=90)
+    Carácter 1: x= 12  y= 18  w= 7  h=16
+    Carácter 2: x= 21  y= 16  w= 7  h=15
+    Carácter 3: x= 29  y= 15  w= 8  h=14
+    Carácter 4: x= 46  y= 12  w= 7  h=15
+    Carácter 5: x= 55  y= 11  w= 7  h=14
+    Carácter 6: x= 63  y=  9  w= 8  h=15
+
+Procesando img03.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 1), (100, 3), (110, 4), (120, 4), (130, 4), (140, 2), (150, 1), (160, 1), (170, 1), (180, 1), (190, 1), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 110 -> fila de 4 caracteres
+  Placa (x, y, w, h): (243, 171, 81, 43)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 5  -  método: umbral del barrido (T=110)
+    Carácter 1: x= 12  y= 20  w=10  h=17
+    Carácter 2: x= 22  y= 18  w=10  h=16
+    Carácter 3: x= 43  y= 14  w= 9  h=16
+    Carácter 4: x= 52  y= 12  w= 9  h=17
+    Carácter 5: x= 61  y=  9  w=10  h=16
+
+Procesando img04.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 1), (100, 1), (110, 2), (120, 4), (130, 4), (140, 4), (150, 4), (160, 4), (170, 4), (180, 4), (190, 4), (200, 2), (210, 1), (220, 0), (230, 1)]
+  Umbral elegido: 120 -> fila de 4 caracteres
+  Placa (x, y, w, h): (323, 172, 82, 45)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 4  -  método: umbral del barrido (T=120)
+    Carácter 1: x= 23  y= 18  w=10  h=17
+    Carácter 2: x= 42  y= 14  w=10  h=17
+    Carácter 3: x= 52  y= 12  w= 9  h=16
+    Carácter 4: x= 62  y= 10  w= 9  h=16
+
+Procesando img05.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 2), (100, 3), (110, 5), (120, 5), (130, 5), (140, 5), (150, 5), (160, 5), (170, 5), (180, 5), (190, 5), (200, 3), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 110 -> fila de 5 caracteres
+  Placa (x, y, w, h): (252, 105, 96, 48)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 6  -  método: Otsu en la placa
+    Carácter 1: x= 13  y= 21  w= 9  h=19
+    Carácter 2: x= 25  y= 19  w= 9  h=19
+    Carácter 3: x= 34  y= 17  w= 8  h=19
+    Carácter 4: x= 55  y= 14  w=10  h=18
+    Carácter 5: x= 67  y= 12  w= 8  h=18
+    Carácter 6: x= 77  y= 10  w= 8  h=18
+
+Procesando img06.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 6), (100, 6), (110, 6), (120, 5), (130, 1), (140, 1), (150, 1), (160, 1), (170, 1), (180, 1), (190, 1), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 90 -> fila de 6 caracteres
+  Placa (x, y, w, h): (285, 179, 96, 35)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 6  -  método: Otsu en la placa
+    Carácter 1: x= 11  y= 13  w=13  h=20
+    Carácter 2: x= 24  y= 11  w=13  h=21
+    Carácter 3: x= 37  y=  9  w=13  h=21
+    Carácter 4: x= 63  y=  6  w=12  h=20
+    Carácter 5: x= 76  y=  4  w=12  h=21
+    Carácter 6: x= 89  y=  2  w=12  h=21
+
+Procesando img07.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 6), (100, 6), (110, 6), (120, 6), (130, 5), (140, 1), (150, 1), (160, 1), (170, 1), (180, 1), (190, 1), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 90 -> fila de 6 caracteres
+  Placa (x, y, w, h): (258, 167, 60, 16)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 5  -  método: Otsu en la placa
+    Carácter 1: x=  3  y=  0  w=11  h=16
+    Carácter 2: x= 23  y=  1  w= 8  h=13
+    Carácter 3: x= 39  y=  1  w= 8  h=13
+    Carácter 4: x= 48  y=  1  w= 7  h=13
+    Carácter 5: x= 56  y=  1  w= 7  h=13
+
+Procesando img08.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 0), (100, 1), (110, 1), (120, 2), (130, 5), (140, 5), (150, 5), (160, 5), (170, 5), (180, 5), (190, 5), (200, 3), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 130 -> fila de 5 caracteres
+  Placa (x, y, w, h): (189, 207, 69, 25)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 6  -  método: umbral del barrido (T=130)
+    Carácter 1: x=  9  y=  9  w= 8  h=14
+    Carácter 2: x= 18  y=  7  w= 9  h=15
+    Carácter 3: x= 28  y=  6  w= 8  h=15
+    Carácter 4: x= 46  y=  3  w= 8  h=15
+    Carácter 5: x= 55  y=  2  w= 8  h=15
+    Carácter 6: x= 64  y=  1  w= 8  h=14
+
+Procesando img09.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 6), (100, 6), (110, 6), (120, 6), (130, 4), (140, 1), (150, 1), (160, 1), (170, 1), (180, 1), (190, 1), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 90 -> fila de 6 caracteres
+  Placa (x, y, w, h): (351, 229, 106, 37)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 6  -  método: Otsu en la placa
+    Carácter 1: x= 23  y= 11  w= 8  h=16
+    Carácter 2: x= 33  y= 11  w= 9  h=16
+    Carácter 3: x= 44  y= 10  w= 9  h=17
+    Carácter 4: x= 66  y= 10  w= 8  h=17
+    Carácter 5: x= 76  y= 10  w= 9  h=17
+    Carácter 6: x= 87  y= 10  w= 9  h=17
+
+Procesando img10.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 4), (100, 4), (110, 4), (120, 6), (130, 6), (140, 6), (150, 3), (160, 1), (170, 1), (180, 1), (190, 1), (200, 1), (210, 1), (220, 1), (230, 1)]
+  Umbral elegido: 120 -> fila de 6 caracteres
+  Placa (x, y, w, h): (296, 257, 71, 24)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 6  -  método: umbral del barrido (T=120)
+    Carácter 1: x=  8  y=  6  w= 9  h=16
+    Carácter 2: x= 18  y=  6  w= 8  h=15
+    Carácter 3: x= 29  y=  5  w= 7  h=15
+    Carácter 4: x= 48  y=  4  w= 7  h=15
+    Carácter 5: x= 57  y=  3  w= 8  h=16
+    Carácter 6: x= 67  y=  2  w= 7  h=16
+
+Procesando img11.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 1), (100, 1), (110, 1), (120, 3), (130, 4), (140, 5), (150, 4), (160, 4), (170, 4), (180, 2), (190, 1), (200, 1), (210, 1), (220, 1), (230, 2)]
+  Umbral elegido: 140 -> fila de 5 caracteres
+  Placa (x, y, w, h): (258, 210, 59, 22)  -  método: fondo negro + clausura + relleno de huecos
+  Caracteres segmentados: 6  -  método: umbral del barrido (T=140)
+    Carácter 1: x=  6  y=  8  w= 7  h=12
+    Carácter 2: x= 15  y=  7  w= 7  h=12
+    Carácter 3: x= 23  y=  5  w= 7  h=12
+    Carácter 4: x= 40  y=  3  w= 7  h=11
+    Carácter 5: x= 49  y=  1  w= 7  h=12
+    Carácter 6: x= 58  y=  0  w= 7  h=11
+
+Procesando img12.png
+  Barrido de umbrales (umbral: caracteres en la fila): [(90, 6), (100, 6), (110, 6), (120, 5), (130, 4), (140, 1), (150, 1), (160, 1), (170, 1), (180, 0), (190, 1), (200, 1), (210, 1), (220, 0), (230, 0)]
+  Umbral elegido: 90 -> fila de 6 caracteres
+  Placa (x, y, w, h): (319, 190, 66, 26)  -  método: fila de caracteres agrandada
+  Caracteres segmentados: 6  -  método: Otsu en la placa
+    Carácter 1: x= 15  y=  9  w= 6  h=12
+    Carácter 2: x= 21  y=  8  w= 6  h=12
+    Carácter 3: x= 28  y=  8  w= 5  h=11
+    Carácter 4: x= 41  y=  7  w= 6  h=11
+    Carácter 5: x= 48  y=  6  w= 5  h=11
+    Carácter 6: x= 54  y=  5  w= 5  h=12
+
+========== RESUMEN ==========
+img01.png: 6 caracteres (OK)
+img02.png: 6 caracteres (OK)
+img03.png: 5 caracteres (revisar)
+img04.png: 4 caracteres (revisar)
+img05.png: 6 caracteres (OK)
+img06.png: 6 caracteres (OK)
+img07.png: 5 caracteres (revisar)
+img08.png: 6 caracteres (OK)
+img09.png: 6 caracteres (OK)
+img10.png: 6 caracteres (OK)
+img11.png: 6 caracteres (OK)
+img12.png: 6 caracteres (OK)
+Placas con los 6 caracteres: 9 de 12
