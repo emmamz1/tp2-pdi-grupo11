@@ -258,7 +258,7 @@ def segmentar_placa(gray, fila):
     """
     H, W = gray.shape
     alturas = sorted(c[3] for c in fila)
-    hm = alturas[len(alturas) // 2]                     # Altura de referencia: la del medio (mediana)
+    hm = alturas[len(alturas) // 2]                  
     fx0 = min(c[0] for c in fila)
     fx1 = max(c[0] + c[2] for c in fila)
     fy0 = min(c[1] for c in fila)

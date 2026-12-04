@@ -87,7 +87,7 @@ plt.show()
 # 3. HISTOGRAMA
 # =====================================================================
 
-histograma, _ = np.histogram(gris.flatten(), 256, [0, 256])   # Como en U4 (Ruido)
+histograma, _ = np.histogram(gris.flatten(), 256, [0, 256])   
 
 plt.figure(figsize=(10, 5))
 plt.plot(histograma)
