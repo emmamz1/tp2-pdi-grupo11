@@ -469,7 +469,7 @@ def mostrar_etapas(nombre, img_rgb, gray, T, fila, barrido, placa_info, placa_bi
             recorte = placa_bin[y:y + h, x:x + w]
             recorte = cv2.copyMakeBorder(recorte, 0, alto - h, 2, 2, cv2.BORDER_CONSTANT, value=0)
             tiras.append(recorte)
-        plt.imshow(np.concatenate(tiras, axis=1), cmap="gray")   # Como en U7 (momentos)
+        plt.imshow(np.concatenate(tiras, axis=1), cmap="gray")
     plt.title("Caracteres segmentados"); plt.xticks([]), plt.yticks([])
 
     plt.tight_layout()
